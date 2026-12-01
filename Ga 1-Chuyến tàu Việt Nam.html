@@ -1,0 +1,2207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Chuyến Tàu Việt Nam - Hành Trình Đường Sắt & Ga Sóng Thần</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Be Vietnam Pro & Montserrat with full Vietnamese diacritics support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #ebe6dc 0%, #f6f3ec 50%, #e4ded2 100%);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      min-height: 100vh;
+      user-select: none;
+    }
+
+    .font-display {
+      font-family: 'Montserrat', 'Be Vietnam Pro', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    /* Subtle floating animation for wooden decorative planes & boats */
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .wood-float {
+      animation: floatGentle 4.5s ease-in-out infinite;
+    }
+    .wood-float-delay {
+      animation: floatGentle 5.5s ease-in-out 1.5s infinite;
+    }
+
+    @keyframes pulseStation {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(220, 38, 38, 0.85)); }
+      50% { transform: scale(1.22); filter: drop-shadow(0 0 14px rgba(250, 204, 21, 1)); }
+    }
+    .station-active {
+      animation: pulseStation 1.4s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @keyframes chugTrain {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-2px) rotate(-1deg); }
+      75% { transform: translateY(-1.5px) rotate(1deg); }
+    }
+    .train-chug {
+      animation: chugTrain 0.35s linear infinite;
+    }
+
+    @keyframes smokePuff {
+      0% { opacity: 0.9; transform: translate(0, 0) scale(0.5); }
+      100% { opacity: 0; transform: translate(-18px, -24px) scale(1.7); }
+    }
+    .smoke-1 { animation: smokePuff 1.2s ease-out infinite; }
+    .smoke-2 { animation: smokePuff 1.2s ease-out 0.4s infinite; }
+    .smoke-3 { animation: smokePuff 1.2s ease-out 0.8s infinite; }
+
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shakeWrong 0.45s ease-in-out;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.88) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes pulseUrgent {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .timer-urgent {
+      animation: pulseUrgent 0.6s ease-in-out infinite;
+    }
+
+    /* 3D Arcade Button Style */
+    .btn-3d {
+      transition: all 0.12s ease;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.25), 0 8px 16px rgba(0, 0, 0, 0.18);
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25), 0 3px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-play {
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      box-shadow: 0 6px 0 #b45309, 0 12px 24px rgba(180, 83, 9, 0.4);
+    }
+    .btn-play:active {
+      transform: translateY(5px);
+      box-shadow: 0 1px 0 #b45309, 0 4px 10px rgba(180, 83, 9, 0.4);
+    }
+
+    .btn-next {
+      background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+      box-shadow: 0 5px 0 #065f46, 0 10px 20px rgba(5, 150, 105, 0.35);
+    }
+    .btn-next:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #065f46;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.08);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(120, 80, 40, 0.35);
+      border-radius: 999px;
+    }
+
+    /* Confetti particles */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 16px;
+      top: -20px;
+      z-index: 100;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      to {
+        transform: translateY(105vh) rotate(720deg);
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-amber-300 selection:text-slate-900">
+
+  <!-- ==================== TOP NAVIGATION & TEAM SCOREBAR ==================== -->
+  <header class="sticky top-0 z-30 bg-[#3B2314]/95 backdrop-blur-md border-b border-amber-200/20 text-white px-3 py-2 shadow-lg">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-red-600 to-amber-500 flex items-center justify-center shadow-md border border-amber-300/60">
+          <i class="fa-solid fa-train text-white text-lg"></i>
+        </div>
+        <div>
+          <h1 class="font-display text-base sm:text-lg font-bold tracking-wide text-amber-300 leading-tight">
+            CHUYẾN TÀU VIỆT NAM
+          </h1>
+          <p class="text-[11px] text-amber-100/80 hidden sm:block">Hành trình Bắc - Nam • Chuyên đề Ga Sóng Thần</p>
+        </div>
+      </div>
+
+      <!-- Progress Pill -->
+      <div id="header-progress" class="hidden md:flex items-center gap-2 bg-white/10 px-3.5 py-1.5 rounded-full border border-white/15 text-xs font-semibold">
+        <span class="text-amber-300"><i class="fa-solid fa-route mr-1"></i>Chặng:</span>
+        <span id="station-progress-text" class="text-white font-bold">Xuất phát (0/8)</span>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button onclick="openRulesModal()" title="Xem Luật Chơi"
+          class="px-2.5 py-1.5 rounded-xl bg-rose-500/25 hover:bg-rose-500/35 border border-rose-400/40 text-rose-100 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-book-open text-rose-300"></i>
+          <span class="hidden sm:inline">Luật chơi</span>
+        </button>
+
+        <button onclick="toggleSound()" id="btn-sound" title="Bật/Tắt âm thanh"
+          class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+          <i id="sound-icon" class="fa-solid fa-volume-high text-emerald-400"></i>
+          <span class="hidden md:inline">Âm thanh</span>
+        </button>
+
+        <button onclick="openLeaderboardModal()"
+          class="px-2.5 py-1.5 rounded-xl bg-amber-500/25 hover:bg-amber-500/35 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-trophy text-amber-400"></i>
+          <span>Bảng Điểm</span>
+        </button>
+
+        <button onclick="openEditorModal()"
+          class="px-2.5 py-1.5 rounded-xl bg-sky-500/25 hover:bg-sky-500/35 border border-sky-400/40 text-sky-100 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-sliders text-sky-300"></i>
+          <span class="hidden sm:inline">Chỉnh sửa & Lưu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 8 Teams Quick Selector & Live Score Strip -->
+    <div class="max-w-7xl mx-auto mt-2 pt-2 border-t border-white/10">
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar" id="team-bar">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN GAME VIEWPORT ==================== -->
+  <main class="max-w-7xl mx-auto px-2 sm:px-4 py-3 sm:py-4">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-start">
+
+      <!-- LEFT / MAIN: 3D HANDCRAFTED WOODEN VIETNAM MAP (MATCHING REFERENCE PHOTO) -->
+      <div class="lg:col-span-7 relative rounded-3xl overflow-hidden shadow-2xl border-4 border-[#D6C7B2] bg-[#F6F3EC]" style="min-height: 550px;">
+        
+        <!-- Top Map Overlay Banner -->
+        <div class="absolute top-3 left-3 right-3 z-20 flex items-center justify-between pointer-events-none gap-2">
+          <div class="bg-[#3B2314]/90 backdrop-blur-md px-3.5 py-1.5 rounded-2xl shadow-md border border-amber-200/30 flex items-center gap-2 pointer-events-auto">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping shrink-0"></span>
+            <span id="map-status-badge" class="text-xs sm:text-sm font-extrabold text-amber-50">
+              Sẵn sàng khởi hành từ Ga Đồng Đăng!
+            </span>
+          </div>
+
+          <button id="btn-trigger-move" onclick="handleNextAction()"
+            class="hidden pointer-events-auto btn-3d btn-next text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-2xl flex items-center gap-2 shrink-0">
+            <span id="btn-trigger-move-text">Tàu chạy tiếp</span>
+            <i class="fa-solid fa-forward"></i>
+          </button>
+        </div>
+
+        <!-- SVG 3D WOODEN VIETNAM MAP (EXACTLY MATCHING IMAGE) -->
+        <div class="w-full h-full flex items-center justify-center p-1 sm:p-2">
+          <svg id="vietnam-map-svg" viewBox="0 0 650 860" text-rendering="geometricPrecision" style="font-family: 'Be Vietnam Pro', sans-serif;" class="w-full h-auto max-h-[80vh] select-none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- Cream Wall Background Gradient -->
+              <radialGradient id="wallBgGrad" cx="45%" cy="45%" r="65%">
+                <stop offset="0%" stop-color="#FAF8F5" />
+                <stop offset="65%" stop-color="#F5F1E8" />
+                <stop offset="100%" stop-color="#EAE3D5" />
+              </radialGradient>
+
+              <!-- 4 Authentic Wood Tones from the Reference Photo -->
+              <!-- 1. Dark Walnut Wood (#4A2B18) -->
+              <linearGradient id="woodWalnut" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#5B3620" />
+                <stop offset="50%" stop-color="#4A2B18" />
+                <stop offset="100%" stop-color="#381F10" />
+              </linearGradient>
+
+              <!-- 2. Honey Oak Wood (#C6842B) -->
+              <linearGradient id="woodOak" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#D4943A" />
+                <stop offset="50%" stop-color="#C17D24" />
+                <stop offset="100%" stop-color="#A86919" />
+              </linearGradient>
+
+              <!-- 3. Light Ash / Maple Wood (#DFBD8C) -->
+              <linearGradient id="woodAsh" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#EAD0A8" />
+                <stop offset="50%" stop-color="#DCBA88" />
+                <stop offset="100%" stop-color="#CCA671" />
+              </linearGradient>
+
+              <!-- 4. Light Silver/Birch Grey Wood (#CCC8C0) -->
+              <linearGradient id="woodGrey" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#D8D4CC" />
+                <stop offset="50%" stop-color="#C7C2B9" />
+                <stop offset="100%" stop-color="#B5B0A6" />
+              </linearGradient>
+
+              <!-- 3D Wooden Cutout Drop Shadow -->
+              <filter id="wood3dShadow" x="-15%" y="-15%" width="135%" height="135%">
+                <feDropShadow dx="3" dy="5" stdDeviation="3.2" flood-color="#291A0E" flood-opacity="0.34"/>
+                <feDropShadow dx="1" dy="1" stdDeviation="0.6" flood-color="#291A0E" flood-opacity="0.45"/>
+              </filter>
+
+              <!-- Small 3D Shadow for Icons & Text -->
+              <filter id="woodIconShadow" x="-25%" y="-25%" width="150%" height="150%">
+                <feDropShadow dx="2" dy="3.5" stdDeviation="2" flood-color="#291A0E" flood-opacity="0.35"/>
+              </filter>
+            </defs>
+
+            <!-- Cream Wall Background -->
+            <rect x="0" y="0" width="650" height="860" rx="24" fill="url(#wallBgGrad)" />
+
+            <!-- ==================== TOP RIGHT: WOODEN VIETNAM FLAG & "VIỆT NAM" ==================== -->
+            <g transform="translate(465, 108)" filter="url(#woodIconShadow)">
+              <!-- Red Wooden Flag -->
+              <rect x="-28" y="-18" width="56" height="36" rx="2" fill="#D92323" stroke="#991B1B" stroke-width="1"/>
+              <!-- Golden Star -->
+              <polygon points="0,-10 2.9,-3.1 10.5,-3.1 4.4,1.2 6.7,8.5 0,4 -6.7,8.5 -4.4,1.2 -10.5,-3.1 -2.9,-3.1" fill="#FACC15" />
+              <!-- 3D Wooden Letters: VIỆT NAM -->
+              <text x="0" y="54" text-anchor="middle" font-family="'Montserrat', 'Be Vietnam Pro', sans-serif" font-size="33" font-weight="900" letter-spacing="1.5"
+                fill="url(#woodOak)" stroke="#5B3620" stroke-width="1.1">
+                VIỆT NAM
+              </text>
+            </g>
+
+            <!-- ==================== MAINLAND VIETNAM 3D WOODEN PUZZLE PIECES ==================== -->
+            <g filter="url(#wood3dShadow)" stroke="#3D2414" stroke-width="1.1" stroke-linejoin="round">
+              
+              <!-- NORTHWEST & NORTHEAST PROVINCES (EXACT COLOR PATTERN FROM PHOTO) -->
+              <!-- Lai Châu (Dark Walnut) -->
+              <path d="M 118,86 L 142,84 L 154,70 L 166,82 L 174,104 L 154,116 L 138,110 L 122,102 Z" fill="url(#woodWalnut)" />
+              <!-- Điện Biên (Light Ash) -->
+              <path d="M 122,102 L 138,110 L 154,116 L 156,142 L 140,158 L 132,146 L 138,132 L 124,124 Z" fill="url(#woodAsh)" />
+              <!-- Lào Cai (Honey Oak) -->
+              <path d="M 166,82 L 194,78 L 208,98 L 214,122 L 196,136 L 178,128 L 174,104 Z" fill="url(#woodOak)" />
+              <!-- Sơn La (Light Grey) -->
+              <path d="M 154,116 L 178,128 L 196,136 L 204,158 L 188,176 L 162,172 L 140,158 L 156,142 Z" fill="url(#woodGrey)" />
+              <!-- Tuyên Quang / Hà Giang (Light Grey) -->
+              <path d="M 194,78 L 216,58 L 234,54 L 244,74 L 238,102 L 214,122 L 208,98 Z" fill="url(#woodGrey)" />
+              <!-- Cao Bằng (Honey Oak) -->
+              <path d="M 234,68 L 266,64 L 292,76 L 284,94 L 258,96 L 238,90 Z" fill="url(#woodOak)" />
+              <!-- Thái Nguyên / Bắc Kạn (Dark Walnut) -->
+              <path d="M 238,90 L 258,96 L 266,126 L 252,140 L 236,134 L 234,106 Z" fill="url(#woodWalnut)" />
+              <!-- Lạng Sơn (Light Ash) -->
+              <path d="M 258,96 L 284,94 L 296,116 L 286,138 L 264,136 L 266,126 Z" fill="url(#woodAsh)" />
+              <!-- Phú Thọ / Yên Bái (Light Ash) -->
+              <path d="M 196,136 L 214,122 L 236,134 L 238,162 L 218,172 L 204,158 Z" fill="url(#woodAsh)" />
+              <!-- Bắc Ninh / Bắc Giang (Light Ash) -->
+              <path d="M 252,140 L 264,136 L 286,138 L 288,154 L 262,158 L 250,150 Z" fill="url(#woodAsh)" />
+              <!-- Quảng Ninh (Honey Oak) -->
+              <path d="M 286,138 L 318,132 L 328,142 L 304,158 L 288,154 Z" fill="url(#woodOak)" />
+              <!-- TP. Hà Nội (Honey Oak) -->
+              <path d="M 232,152 L 250,150 L 256,168 L 240,178 L 228,166 Z" fill="url(#woodOak)" />
+              <!-- TP. Hải Phòng / Hải Dương (Dark Walnut) -->
+              <path d="M 256,158 L 288,154 L 290,174 L 266,178 L 256,168 Z" fill="url(#woodWalnut)" />
+              <!-- Hưng Yên / Thái Bình (Light Ash) -->
+              <path d="M 248,174 L 266,178 L 278,192 L 254,196 L 246,184 Z" fill="url(#woodAsh)" />
+              <!-- Ninh Bình / Nam Định (Light Grey) -->
+              <path d="M 228,166 L 246,184 L 254,196 L 242,212 L 224,202 L 218,172 Z" fill="url(#woodGrey)" />
+
+              <!-- NORTH CENTRAL COAST -->
+              <!-- Thanh Hóa (Dark Walnut) -->
+              <path d="M 188,176 L 218,172 L 224,202 L 242,212 L 232,238 L 212,232 L 198,210 L 182,196 Z" fill="url(#woodWalnut)" />
+              <!-- Nghệ An (Light Ash) -->
+              <path d="M 182,214 L 212,232 L 232,238 L 232,268 L 210,274 L 186,256 L 166,242 Z" fill="url(#woodAsh)" />
+              <!-- Hà Tĩnh (Honey Oak) -->
+              <path d="M 210,274 L 232,268 L 254,292 L 242,304 L 220,294 Z" fill="url(#woodOak)" />
+              <!-- Quảng Bình (Light Grey) -->
+              <path d="M 242,304 L 254,292 L 276,326 L 262,338 L 246,322 Z" fill="url(#woodGrey)" />
+              <!-- Quảng Trị (Light Grey) -->
+              <path d="M 262,338 L 276,326 L 298,358 L 284,370 L 268,354 Z" fill="url(#woodGrey)" />
+              <!-- TP. Huế (Dark Walnut) -->
+              <path d="M 284,370 L 298,358 L 324,380 L 314,394 L 290,388 Z" fill="url(#woodWalnut)" />
+
+              <!-- SOUTH CENTRAL COAST & CENTRAL HIGHLANDS -->
+              <!-- TP. Đà Nẵng & Quảng Nam (Light Ash) -->
+              <path d="M 290,388 L 314,394 L 348,402 L 344,424 L 302,424 L 292,406 Z" fill="url(#woodAsh)" />
+              <!-- Quảng Ngãi & Kon Tum (Honey Oak) -->
+              <path d="M 302,424 L 344,424 L 364,458 L 352,482 L 314,486 L 296,466 Z" fill="url(#woodOak)" />
+              <!-- Gia Lai & Bình Định (Light Grey) -->
+              <path d="M 296,486 L 352,482 L 372,516 L 366,542 L 310,540 L 300,512 Z" fill="url(#woodGrey)" />
+              <!-- Đắk Lắk & Phú Yên (Light Ash) -->
+              <path d="M 300,540 L 366,542 L 374,568 L 350,584 L 326,598 L 300,584 Z" fill="url(#woodAsh)" />
+              <!-- Khánh Hòa (Dark Walnut) -->
+              <path d="M 350,584 L 374,568 L 382,606 L 368,638 L 348,634 L 346,604 Z" fill="url(#woodWalnut)" />
+              <!-- Lâm Đồng & Đắk Nông & Bình Thuận (Honey Oak) -->
+              <path d="M 290,592 L 326,598 L 346,604 L 348,634 L 336,658 L 302,674 L 294,638 Z" fill="url(#woodOak)" />
+
+              <!-- SOUTHEAST & MEKONG DELTA -->
+              <!-- Đồng Nai / Bình Phước (Light Grey) -->
+              <path d="M 262,604 L 290,592 L 294,638 L 274,648 L 256,632 Z" fill="url(#woodGrey)" />
+              <!-- Tây Ninh & Bình Dương (Dark Walnut) -->
+              <path d="M 234,622 L 256,612 L 262,638 L 274,648 L 264,668 L 236,658 L 232,638 Z" fill="url(#woodWalnut)" />
+              <!-- TP. Hồ Chí Minh & Bà Rịa - Vũng Tàu (Light Ash) -->
+              <path d="M 264,648 L 294,638 L 302,674 L 274,686 L 262,668 Z" fill="url(#woodAsh)" />
+              <!-- Đồng Tháp & Long An (Honey Oak) -->
+              <path d="M 212,658 L 236,658 L 262,668 L 266,688 L 226,686 L 214,672 Z" fill="url(#woodOak)" />
+              <!-- An Giang & Kiên Giang (Light Ash) -->
+              <path d="M 184,674 L 212,666 L 222,688 L 206,714 L 188,704 L 180,686 Z" fill="url(#woodAsh)" />
+              <!-- TP. Cần Thơ & Hậu Giang & Sóc Trăng (Dark Walnut) -->
+              <path d="M 206,700 L 234,698 L 252,724 L 232,742 L 212,728 Z" fill="url(#woodWalnut)" />
+              <!-- Vĩnh Long & Trà Vinh & Bến Tre (Light Grey) -->
+              <path d="M 226,686 L 266,688 L 262,718 L 244,724 L 234,698 Z" fill="url(#woodGrey)" />
+              <!-- Cà Mau & Bạc Liêu (Light Grey) -->
+              <path d="M 192,724 L 212,728 L 232,742 L 214,768 L 192,776 L 186,752 Z" fill="url(#woodGrey)" />
+            </g>
+
+            <!-- ==================== WOODEN PROVINCE LABELS (ENGRAVED STYLE) ==================== -->
+            <g font-family="'Be Vietnam Pro', sans-serif" font-weight="700" text-anchor="middle" pointer-events="none">
+              <text x="148" y="96" font-size="6.5" fill="#FDE68A">Lai Châu</text>
+              <text x="190" y="106" font-size="7" fill="#FFFBEB">Lào Cai</text>
+              <text x="264" y="80" font-size="6.5" fill="#FFFBEB">Cao Bằng</text>
+              <text x="252" y="112" font-size="6" fill="#FDE68A">Thái Nguyên</text>
+              <text x="276" y="124" font-size="6" fill="#4A2B18">Lạng Sơn</text>
+              <text x="172" y="146" font-size="7" fill="#3D2414">Sơn La</text>
+              <text x="220" y="156" font-size="6.5" fill="#3D2414">Phú Thọ</text>
+              <text x="208" y="206" font-size="7.5" fill="#FDE68A">Thanh Hóa</text>
+              <text x="198" y="246" font-size="8" fill="#3D2414">Nghệ An</text>
+              <text x="228" y="286" font-size="7" fill="#FFFBEB">Hà Tĩnh</text>
+              <text x="278" y="352" font-size="7" fill="#3D2414">Quảng Trị</text>
+              <text x="304" y="382" font-size="7" fill="#FDE68A">TP. Huế</text>
+              <text x="322" y="414" font-size="7" fill="#3D2414">TP. Đà Nẵng</text>
+              <text x="328" y="454" font-size="7.5" fill="#FFFBEB">Quảng Ngãi</text>
+              <text x="334" y="514" font-size="8.5" fill="#3D2414">Gia Lai</text>
+              <text x="326" y="564" font-size="8" fill="#3D2414">Đắk Lắk</text>
+              <text x="364" y="608" font-size="6.5" fill="#FDE68A">Khánh Hòa</text>
+              <text x="320" y="642" font-size="8" fill="#FFFBEB">Lâm Đồng</text>
+              <text x="276" y="622" font-size="6.5" fill="#3D2414">Đồng Nai</text>
+              <text x="252" y="648" font-size="6.5" fill="#FDE68A">Tây Ninh</text>
+              <text x="236" y="676" font-size="6.5" fill="#FFFBEB">Đồng Tháp</text>
+              <text x="200" y="692" font-size="6" fill="#3D2414">An Giang</text>
+              <text x="228" y="720" font-size="6" fill="#FDE68A">TP. Cần Thơ</text>
+              <text x="206" y="756" font-size="7" fill="#3D2414">Cà Mau</text>
+            </g>
+
+            <!-- ==================== WOODEN ISLANDS: PHÚ QUỐC, HOÀNG SA, TRƯỜNG SA ==================== -->
+            <!-- Phú Quốc Island (Left of Mekong Delta) -->
+            <g transform="translate(154, 682)" filter="url(#wood3dShadow)">
+              <path d="M -5,-12 L 5,-10 L 7,4 L 2,14 L -4,8 Z" fill="url(#woodGrey)" stroke="#3D2414" stroke-width="1"/>
+              <text x="0" y="2" text-anchor="middle" font-size="5.5" font-weight="700" fill="#3D2414">Phú Quốc</text>
+            </g>
+
+            <!-- Quần Đảo Hoàng Sa (Wooden Cutout Cluster + 3D Label) -->
+            <g transform="translate(468, 355)" filter="url(#wood3dShadow)">
+              <rect x="-42" y="-36" width="84" height="18" rx="4" fill="url(#woodGrey)" stroke="#3D2414" stroke-width="1"/>
+              <text x="0" y="-23" text-anchor="middle" font-size="11.5" font-weight="800" fill="#3D2414">Hoàng Sa</text>
+              <!-- Wooden Island Shapes -->
+              <path d="M -24,-8 C -16,-14 -4,-12 0,-4 C 6,-10 18,-8 20,2 C 14,10 22,18 12,24 C 4,20 -6,26 -14,18 C -22,12 -18,2 -24,-8 Z"
+                fill="url(#woodOak)" stroke="#3D2414" stroke-width="1.2"/>
+              <circle cx="-12" cy="4" r="4" fill="#F6F3EC" stroke="#3D2414" stroke-width="1"/>
+              <circle cx="8" cy="8" r="3.5" fill="#F6F3EC" stroke="#3D2414" stroke-width="1"/>
+            </g>
+
+            <!-- Label: Biển Đông (Tilted 3D Wooden Plaque) -->
+            <g transform="translate(508, 495) rotate(-42)" filter="url(#woodIconShadow)">
+              <rect x="-52" y="-13" width="104" height="24" rx="4" fill="url(#woodGrey)" stroke="#3D2414" stroke-width="1"/>
+              <text x="0" y="4" text-anchor="middle" font-size="14" font-weight="800" fill="#3D2414" letter-spacing="1">Biển Đông</text>
+            </g>
+
+            <!-- Quần Đảo Trường Sa (Wooden Cutout Cluster + 3D Label) -->
+            <g transform="translate(548, 635)" filter="url(#wood3dShadow)">
+              <rect x="-46" y="-44" width="92" height="18" rx="4" fill="url(#woodGrey)" stroke="#3D2414" stroke-width="1"/>
+              <text x="0" y="-31" text-anchor="middle" font-size="11.5" font-weight="800" fill="#3D2414">Trường Sa</text>
+              <!-- Wooden Island Cluster -->
+              <path d="M -26,-16 L -8,-22 L 4,-10 L 22,-16 L 30,2 L 16,14 L 24,28 L 4,34 L -10,22 L -28,26 L -34,8 L -18,0 Z"
+                fill="url(#woodOak)" stroke="#3D2414" stroke-width="1.2"/>
+              <circle cx="-6" cy="-4" r="4" fill="#F6F3EC" stroke="#3D2414" stroke-width="1"/>
+              <circle cx="10" cy="14" r="4.5" fill="#F6F3EC" stroke="#3D2414" stroke-width="1"/>
+            </g>
+
+            <!-- ==================== DECORATIVE WOODEN PIECES AROUND MAP (FROM PHOTO) ==================== -->
+            <!-- 1. Wooden Airplane (Left of Nghệ An) -->
+            <g transform="translate(142, 232) rotate(-25)" filter="url(#woodIconShadow)" class="wood-float">
+              <path d="M 0,-16 L 3,-4 L 16,2 L 16,6 L 3,3 L 3,12 L 8,15 L 8,18 L 0,16 L -8,18 L -8,15 L -3,12 L -3,3 L -16,6 L -16,2 L -3,-4 Z"
+                fill="url(#woodOak)" stroke="#3D2414" stroke-width="1.1"/>
+            </g>
+
+            <!-- 2. Wooden Sailboat (Gulf of Tonkin / East of Thanh Hóa) -->
+            <g transform="translate(316, 238)" filter="url(#woodIconShadow)" class="wood-float-delay">
+              <path d="M -16,12 L 16,12 L 11,19 L -11,19 Z" fill="url(#woodOak)" stroke="#3D2414" stroke-width="1.1"/>
+              <path d="M -2,10 L -2,-16 L -14,10 Z" fill="url(#woodAsh)" stroke="#3D2414" stroke-width="1.1"/>
+              <path d="M 1,10 L 1,-12 L 14,10 Z" fill="url(#woodOak)" stroke="#3D2414" stroke-width="1.1"/>
+            </g>
+
+            <!-- 3. Wooden Shark (East Sea above Hoàng Sa) -->
+            <g transform="translate(408, 290)" filter="url(#woodIconShadow)" class="wood-float">
+              <path d="M -20,0 Q -6,-8 4,-4 L 10,-12 L 12,-3 Q 20,-1 24,2 Q 16,6 4,5 L -2,10 L -3,5 Q -12,5 -20,0 Z"
+                fill="url(#woodOak)" stroke="#3D2414" stroke-width="1.1"/>
+            </g>
+
+            <!-- 4. Wooden Elephant Head (West of Central Vietnam) -->
+            <g transform="translate(158, 432)" filter="url(#woodIconShadow)">
+              <!-- Ears -->
+              <path d="M -12,-14 C -28,-18 -34,2 -22,12 C -14,16 -10,8 -10,2 Z" fill="url(#woodAsh)" stroke="#3D2414" stroke-width="1.1"/>
+              <path d="M 12,-14 C 28,-18 34,2 22,12 C 14,16 10,8 10,2 Z" fill="url(#woodAsh)" stroke="#3D2414" stroke-width="1.1"/>
+              <!-- Head & Trunk -->
+              <path d="M -12,-14 Q 0,-20 12,-14 L 10,6 L 5,22 Q 0,26 -4,20 L -6,6 Z" fill="url(#woodOak)" stroke="#3D2414" stroke-width="1.1"/>
+              <!-- Tusks -->
+              <path d="M -7,8 Q -12,16 -6,18" fill="none" stroke="#FFFBEB" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 7,8 Q 12,16 6,18" fill="none" stroke="#FFFBEB" stroke-width="2" stroke-linecap="round"/>
+            </g>
+
+            <!-- 5. Wooden Airplane (Southwest of Central Highlands) -->
+            <g transform="translate(228, 535) rotate(22)" filter="url(#woodIconShadow)" class="wood-float-delay">
+              <path d="M 0,-15 L 3,-4 L 15,2 L 15,5 L 3,3 L 3,11 L 7,14 L 7,17 L 0,15 L -7,17 L -7,14 L -3,11 L -3,3 L -15,5 L -15,2 L -3,-4 Z"
+                fill="url(#woodOak)" stroke="#3D2414" stroke-width="1.1"/>
+            </g>
+
+            <!-- 6. Wooden Shark (Southwest of Cà Mau) -->
+            <g transform="translate(136, 735)" filter="url(#woodIconShadow)" class="wood-float">
+              <path d="M -18,0 Q -5,-7 4,-3 L 9,-10 L 11,-2 Q 18,-1 22,2 Q 14,5 4,4 L -2,9 L -3,4 Q -10,4 -18,0 Z"
+                fill="url(#woodOak)" stroke="#3D2414" stroke-width="1.1"/>
+            </g>
+
+            <!-- 7. Wooden Sailboat (Southeast Sea) -->
+            <g transform="translate(402, 745)" filter="url(#woodIconShadow)" class="wood-float-delay">
+              <path d="M -17,12 L 17,12 L 12,20 L -12,20 Z" fill="url(#woodOak)" stroke="#3D2414" stroke-width="1.1"/>
+              <path d="M -2,10 L -2,-18 L -15,10 Z" fill="url(#woodAsh)" stroke="#3D2414" stroke-width="1.1"/>
+              <path d="M 1,10 L 1,-13 L 15,10 Z" fill="url(#woodOak)" stroke="#3D2414" stroke-width="1.1"/>
+            </g>
+
+            <!-- ==================== RAILWAY TRACK ALONG S-SHAPED VIETNAM ==================== -->
+            <!-- Track Gravel Bed -->
+            <path id="railway-bed"
+              d="M 276,118
+                 L 244,162
+                 L 216,228
+                 L 296,374
+                 L 328,412
+                 L 364,598
+                 L 272,648
+                 L 206,754"
+              fill="none" stroke="#3D2414" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.45" />
+
+            <!-- Railway Sleepers -->
+            <path
+              d="M 276,118
+                 L 244,162
+                 L 216,228
+                 L 296,374
+                 L 328,412
+                 L 364,598
+                 L 272,648
+                 L 206,754"
+              fill="none" stroke="#291A0E" stroke-width="8" stroke-dasharray="3 6" />
+
+            <!-- Twin Steel Rails -->
+            <path id="railway-path"
+              d="M 276,118
+                 L 244,162
+                 L 216,228
+                 L 296,374
+                 L 328,412
+                 L 364,598
+                 L 272,648
+                 L 206,754"
+              fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Completed Track Highlight -->
+            <path id="railway-progress"
+              d="M 276,118
+                 L 244,162
+                 L 216,228
+                 L 296,374
+                 L 328,412
+                 L 364,598
+                 L 272,648
+                 L 206,754"
+              fill="none" stroke="#EF4444" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"
+              stroke-dasharray="1000" stroke-dashoffset="1000" />
+
+            <!-- 8 STATIONS LAYER (Populated dynamically by JS) -->
+            <g id="stations-layer"></g>
+
+            <!-- ANIMATED VIETNAMESE TRAIN ICON -->
+            <g id="train-sprite" transform="translate(276, 118)">
+              <g class="train-chug">
+                <!-- Steam Smoke Puffs -->
+                <circle class="smoke-1" cx="-6" cy="-18" r="5" fill="#94A3B8" />
+                <circle class="smoke-2" cx="-10" cy="-22" r="6" fill="#CBD5E1" />
+                <circle class="smoke-3" cx="-4" cy="-20" r="4" fill="#E2E8F0" />
+
+                <!-- Train Shadow -->
+                <ellipse cx="0" cy="12" rx="22" ry="6" fill="#291A0E" opacity="0.4" />
+
+                <!-- Cargo / Passenger Carriage -->
+                <rect x="-24" y="-7" width="20" height="15" rx="3" fill="#0284c7" stroke="#ffffff" stroke-width="1.5" />
+                <rect x="-21" y="-4" width="6" height="5" rx="1" fill="#fef08a" />
+                <rect x="-12" y="-4" width="6" height="5" rx="1" fill="#fef08a" />
+                <circle cx="-19" cy="9" r="3" fill="#1e293b" stroke="#cbd5e1" stroke-width="1" />
+                <circle cx="-9" cy="9" r="3" fill="#1e293b" stroke="#cbd5e1" stroke-width="1" />
+
+                <!-- Coupler -->
+                <line x1="-4" y1="4" x2="0" y2="4" stroke="#facc15" stroke-width="2.5" />
+
+                <!-- Locomotive Engine (Vietnamese Red & Yellow Star Livery) -->
+                <rect x="0" y="-10" width="24" height="18" rx="4" fill="#dc2626" stroke="#ffffff" stroke-width="1.5" />
+                <!-- Yellow Stripe -->
+                <rect x="1" y="0" width="22" height="3.5" fill="#facc15" />
+                <!-- Chimney -->
+                <rect x="15" y="-15" width="5" height="6" rx="1" fill="#1e293b" />
+                <!-- Cabin Window -->
+                <rect x="4" y="-7" width="8" height="6" rx="1.5" fill="#bae6fd" />
+                <!-- Headlight Beam -->
+                <polygon points="24,-2 38,-8 38,6" fill="#f59e0b" opacity="0.55" />
+                <!-- Locomotive Wheels -->
+                <circle cx="6" cy="9" r="3.5" fill="#1e293b" stroke="#facc15" stroke-width="1.2" />
+                <circle cx="18" cy="9" r="3.5" fill="#1e293b" stroke="#facc15" stroke-width="1.2" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- START SCREEN OVERLAY (Visible before pressing PLAY) -->
+        <div id="start-overlay" class="absolute inset-0 z-30 bg-[#291A0E]/65 backdrop-blur-sm flex flex-col items-center justify-center p-4 sm:p-6 text-center">
+          <div class="bg-[#FAF8F5] rounded-3xl p-5 sm:p-7 max-w-md w-full shadow-2xl border-4 border-[#C17D24] animate-pop">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-red-100 text-red-700 font-bold text-xs mb-3 border border-red-200">
+              <i class="fa-solid fa-star text-amber-500"></i>
+              <span>BẢN ĐỒ ĐƯỜNG SẮT BẮC - NAM</span>
+            </div>
+
+            <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-[#3B2314] tracking-tight mb-2">
+              CHUYẾN TÀU <span class="text-red-600">VIỆT NAM</span>
+            </h2>
+
+            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4">
+              Chinh phục <strong>8 Nhà Ga</strong> dọc bản đồ Việt Nam và khám phá năng lực khai thác logistics tại <strong>Ga Sóng Thần</strong> cùng 8 đội thi!
+            </p>
+
+            <!-- Updated Rules Box -->
+            <div class="bg-amber-50/90 rounded-2xl p-3.5 mb-5 text-left border border-amber-300 space-y-2 text-xs text-slate-800">
+              <div class="font-extrabold text-[#4A2B18] uppercase tracking-wider text-[11px] mb-1">
+                <i class="fa-solid fa-scroll mr-1 text-amber-600"></i> Luật Chơi:
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="w-5 h-5 rounded-full bg-sky-600 text-white flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">1</span>
+                <span>Mỗi chặng có <strong>20 giây</strong> đếm ngược để đội đang cầm quyền đưa ra đáp án.</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">2</span>
+                <span><strong>Chọn đúng:</strong> Vang tiếng còi tàu xuất bến và được cộng <strong>+1 điểm</strong>.</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="w-5 h-5 rounded-full bg-red-600 text-white flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">3</span>
+                <span><strong>Chọn sai:</strong> <strong class="text-red-700">Sẽ bị trừ 1 điểm và đội khác sẽ dành quyền trả lời</strong>.</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+              <button onclick="startGame()"
+                class="btn-play w-full sm:w-auto flex-1 py-3.5 px-8 rounded-2xl font-display text-xl sm:text-2xl font-extrabold text-slate-900 tracking-wide flex items-center justify-center gap-3 cursor-pointer">
+                <i class="fa-solid fa-play"></i>
+                <span>PLAY</span>
+              </button>
+
+              <button onclick="openEditorModal()"
+                class="btn-3d bg-[#3B2314] hover:bg-[#4A2B18] text-white font-bold text-sm py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-pen-to-square text-amber-400"></i>
+                <span>Cài đặt</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL: QUESTION CARD, 20s TIMER, TEAM ASSIGNER & CONTROLS -->
+      <div class="lg:col-span-5 flex flex-col gap-3 sm:gap-4">
+
+        <!-- Active Answering Team Control Card -->
+        <div class="bg-white/95 backdrop-blur-md rounded-3xl p-4 shadow-xl border-2 border-[#D6C7B2]">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#4A2B18] flex items-center gap-1.5">
+              <i class="fa-solid fa-users text-red-600"></i>
+              Đội đang giữ quyền trả lời:
+            </span>
+            <span id="steal-turn-hint" class="text-[11px] font-semibold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full border border-amber-300">
+              Chọn đội trên thanh trên để đổi
+            </span>
+          </div>
+
+          <div id="active-team-box" class="flex items-center justify-between bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-300 rounded-2xl p-3 transition">
+            <div class="flex items-center gap-3">
+              <div id="active-team-avatar" class="w-11 h-11 rounded-2xl bg-red-600 text-white font-display font-bold text-lg flex items-center justify-center shadow">
+                1
+              </div>
+              <div>
+                <div id="active-team-name" class="font-extrabold text-slate-900 text-base sm:text-lg leading-tight">
+                  Đội 1
+                </div>
+                <div class="text-xs text-slate-600 font-medium">
+                  Điểm hiện tại: <strong id="active-team-score" class="text-red-600 text-sm">0</strong> điểm
+                </div>
+              </div>
+            </div>
+
+            <!-- Manual Score Adjuster for Host -->
+            <div class="flex items-center gap-1.5">
+              <button onclick="adjustActiveTeamScore(-1)" title="Trừ 1 điểm"
+                class="w-8 h-8 rounded-xl bg-white hover:bg-red-50 text-slate-600 hover:text-red-600 border border-slate-200 font-bold text-sm transition">
+                -1
+              </button>
+              <button onclick="adjustActiveTeamScore(1)" title="Cộng 1 điểm"
+                class="w-8 h-8 rounded-xl bg-white hover:bg-emerald-50 text-slate-600 hover:text-emerald-600 border border-slate-200 font-bold text-sm transition">
+                +1
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUESTION & INTERACTION PANEL -->
+        <div id="question-panel" class="bg-white rounded-3xl p-4 sm:p-6 shadow-2xl border-2 border-[#D6C7B2] min-h-[380px] flex flex-col justify-between">
+          
+          <!-- State A: Waiting / Intro / Travelling -->
+          <div id="panel-standby" class="my-auto text-center py-6 space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-100 text-[#4A2B18] flex items-center justify-center text-3xl shadow-inner border border-amber-200">
+              <i id="standby-icon" class="fa-solid fa-train-subway"></i>
+            </div>
+            <div>
+              <h3 id="standby-title" class="font-display text-xl font-bold text-[#3B2314]">
+                Chào mừng lên tàu!
+              </h3>
+              <p id="standby-desc" class="text-sm text-slate-500 mt-1 max-w-sm mx-auto">
+                Nhấn nút <strong>PLAY</strong> trên bản đồ để đoàn tàu bắt đầu lăn bánh đến <strong>Ga 1</strong>.
+              </p>
+            </div>
+          </div>
+
+          <!-- State B: Active Question View -->
+          <div id="panel-question" class="hidden flex-col h-full justify-between animate-pop">
+            <div>
+              <!-- Station Header Tag + 20s Countdown Timer -->
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span id="q-station-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600 text-white text-xs font-extrabold shadow-sm">
+                  <i class="fa-solid fa-location-dot"></i>
+                  <span>GA 1 • ĐỒNG ĐĂNG</span>
+                </span>
+
+                <!-- 20-Second Countdown Pill -->
+                <div class="flex items-center gap-1.5">
+                  <div id="timer-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-display font-extrabold text-xs sm:text-sm shadow-sm">
+                    <i class="fa-solid fa-stopwatch text-red-600"></i>
+                    <span id="timer-seconds">20s</span>
+                  </div>
+                  <button onclick="resetQuestionTimer()" title="Đặt lại 20 giây cho đội giành quyền"
+                    class="w-7 h-7 rounded-full bg-slate-100 hover:bg-amber-100 text-slate-600 hover:text-amber-800 border border-slate-200 flex items-center justify-center text-xs transition">
+                    <i class="fa-solid fa-rotate-right"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 20s Visual Progress Bar -->
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-3 border border-slate-200/70">
+                <div id="timer-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 via-amber-400 to-red-500 transition-all duration-300" style="width: 100%;"></div>
+              </div>
+
+              <!-- Question Type Sub-label -->
+              <div class="flex items-center justify-between mb-2">
+                <span id="q-type-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                  Trắc nghiệm (4 đáp án)
+                </span>
+                <span class="text-[11px] font-semibold text-rose-600">
+                  Sai: -1 điểm & nhường quyền
+                </span>
+              </div>
+
+              <!-- Question Text -->
+              <div class="bg-[#FAF8F5] border border-[#D6C7B2] rounded-2xl p-3.5 sm:p-4 mb-4">
+                <p id="q-text" class="text-slate-900 font-bold text-sm sm:text-base leading-relaxed">
+                  Nội dung câu hỏi sẽ hiển thị tại đây...
+                </p>
+              </div>
+
+              <!-- Answer Options Container -->
+              <div id="q-options-container" class="space-y-2.5">
+                <!-- Buttons injected dynamically -->
+              </div>
+            </div>
+
+            <!-- Feedback Banner & Next Button -->
+            <div class="mt-4 pt-3 border-t border-slate-100">
+              <div id="feedback-box" class="hidden rounded-2xl p-3 mb-3 text-xs sm:text-sm font-bold flex items-center gap-2.5">
+                <i id="feedback-icon" class="fa-solid fa-circle-info text-lg shrink-0"></i>
+                <span id="feedback-text">Thông báo kết quả</span>
+              </div>
+
+              <button id="btn-next-station" onclick="handleNextAction()" disabled
+                class="w-full py-3.5 px-5 rounded-2xl font-display text-base sm:text-lg font-bold text-white flex items-center justify-center gap-2 transition disabled:opacity-40 disabled:cursor-not-allowed bg-slate-300">
+                <span id="btn-next-label">Chọn đáp án đúng để đi tiếp</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Station Mini Roadmap Pill Bar -->
+        <div class="bg-[#3B2314]/95 backdrop-blur-md rounded-2xl p-3 border border-amber-200/20 text-white shadow-lg">
+          <div class="flex items-center justify-between text-[11px] text-amber-200 font-bold mb-2">
+            <span>LỘ TRÌNH 8 GA ĐƯỜNG SẮT</span>
+            <button onclick="resetGameProgress()" class="text-amber-300 hover:underline flex items-center gap-1">
+              <i class="fa-solid fa-rotate-left"></i> Chơi lại từ đầu
+            </button>
+          </div>
+          <div id="mini-roadmap" class="grid grid-cols-8 gap-1.5">
+            <!-- 8 station pills injected by JS -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== RULES MODAL (LUẬT CHƠI) ==================== -->
+  <div id="rules-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-[#FAF8F5] rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border-4 border-[#C17D24] animate-pop my-auto">
+      <div class="flex items-center justify-between mb-4 pb-3 border-b border-[#D6C7B2]">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center text-lg shadow">
+            <i class="fa-solid fa-scroll"></i>
+          </div>
+          <h2 class="font-display text-xl font-extrabold text-[#3B2314]">LUẬT CHƠI CHUYẾN TÀU VIỆT NAM</h2>
+        </div>
+        <button onclick="closeRulesModal()" class="w-9 h-9 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs sm:text-sm text-slate-800">
+        <div class="p-3 rounded-2xl bg-white border border-[#D6C7B2] flex items-start gap-3">
+          <span class="w-6 h-6 rounded-full bg-sky-600 text-white font-bold flex items-center justify-center shrink-0">1</span>
+          <div>
+            <strong>Hành trình 8 Nhà Ga:</strong> Đoàn tàu khởi hành từ Bắc vào Nam qua 8 ga (Ga 1–5: Trắc nghiệm 4 đáp án A, B, C, D; Ga 6–8: Câu hỏi Đúng / Sai).
+          </div>
+        </div>
+        <div class="p-3 rounded-2xl bg-white border border-[#D6C7B2] flex items-start gap-3">
+          <span class="w-6 h-6 rounded-full bg-amber-500 text-white font-bold flex items-center justify-center shrink-0">2</span>
+          <div>
+            <strong>Thời gian suy nghĩ 20 giây:</strong> Ngay khi tàu dừng tại mỗi ga, đồng hồ đếm ngược <strong>20s</strong> bắt đầu chạy cho đội đang giữ quyền trả lời.
+          </div>
+        </div>
+        <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-300 flex items-start gap-3">
+          <span class="w-6 h-6 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center shrink-0">3</span>
+          <div>
+            <strong class="text-emerald-800">Chọn Đúng:</strong> Vang tiếng còi tàu xuất bến, đội trả lời đúng nhận <strong>+1 điểm</strong> và tàu sẵn sàng di chuyển sang ga tiếp theo.
+          </div>
+        </div>
+        <div class="p-3 rounded-2xl bg-rose-50 border border-rose-300 flex items-start gap-3">
+          <span class="w-6 h-6 rounded-full bg-rose-600 text-white font-bold flex items-center justify-center shrink-0">4</span>
+          <div>
+            <strong class="text-rose-800">Chọn Sai:</strong> <span class="font-bold text-rose-700">Sẽ bị trừ 1 điểm và đội khác sẽ dành quyền trả lời</span> (MC/Ban tổ chức bấm chọn đội giành quyền trên thanh điểm để tiếp tục trả lời).
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 text-right">
+        <button onclick="closeRulesModal()" class="btn-3d bg-[#3B2314] text-white font-bold text-sm px-6 py-2.5 rounded-xl">
+          Đã hiểu!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FINAL LEADERBOARD MODAL (BẢNG TỔNG ĐIỂM) ==================== -->
+  <div id="leaderboard-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl border-4 border-amber-400 animate-pop my-auto">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-2xl shadow-md">
+            <i class="fa-solid fa-trophy"></i>
+          </div>
+          <div>
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">
+              BẢNG TỔNG ĐIỂM 8 ĐỘI THI
+            </h2>
+            <p id="leaderboard-subtitle" class="text-xs sm:text-sm text-slate-500">
+              Tổng kết hành trình Chuyến Tàu Việt Nam
+            </p>
+          </div>
+        </div>
+        <button onclick="closeLeaderboardModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Top 3 Podium -->
+      <div id="podium-container" class="grid grid-cols-3 gap-2 sm:gap-3 items-end bg-gradient-to-b from-amber-50 to-orange-50/60 p-4 rounded-2xl border border-amber-200/70 mb-4">
+        <!-- Injected dynamically -->
+      </div>
+
+      <!-- Full 8 Teams Ranking List -->
+      <div id="leaderboard-list" class="space-y-2 max-h-[42vh] overflow-y-auto pr-1">
+        <!-- Injected dynamically -->
+      </div>
+
+      <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+        <button onclick="resetAllScores()" class="px-4 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 font-bold text-xs sm:text-sm transition">
+          <i class="fa-solid fa-eraser mr-1"></i> Xóa điểm về 0
+        </button>
+        <div class="flex gap-2">
+          <button onclick="resetGameProgress(); closeLeaderboardModal();" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs sm:text-sm transition">
+            <i class="fa-solid fa-train mr-1"></i> Chạy lại chuyến tàu
+          </button>
+          <button onclick="closeLeaderboardModal()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs sm:text-sm transition">
+            Đóng
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EDITOR & SAVE MODAL (CHỈNH SỬA & LƯU GAME) ==================== -->
+  <div id="editor-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-4xl w-full p-4 sm:p-6 shadow-2xl border-4 border-[#C17D24] animate-pop my-auto max-h-[92vh] flex flex-col">
+      
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-[#3B2314] text-amber-300 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-sliders"></i>
+          </div>
+          <div>
+            <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900">
+              CHỈNH SỬA & LƯU GAME
+            </h2>
+            <p class="text-xs text-slate-500">Tùy chỉnh tên 8 đội thi, tên 8 nhà ga, nội dung câu hỏi và đáp án</p>
+          </div>
+        </div>
+        <button onclick="closeEditorModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex gap-2 my-3 shrink-0">
+        <button onclick="switchEditorTab('teams')" id="tab-btn-teams"
+          class="px-4 py-2 rounded-xl font-bold text-xs sm:text-sm bg-[#3B2314] text-white transition">
+          <i class="fa-solid fa-users mr-1.5"></i>1. Quản lý 8 Đội Thi
+        </button>
+        <button onclick="switchEditorTab('questions')" id="tab-btn-questions"
+          class="px-4 py-2 rounded-xl font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+          <i class="fa-solid fa-circle-question mr-1.5"></i>2. Chỉnh sửa 8 Câu Hỏi & Ga
+        </button>
+      </div>
+
+      <!-- Scrollable Content Body -->
+      <div class="overflow-y-auto flex-1 pr-1 space-y-4">
+        
+        <!-- TAB 1: TEAMS EDITOR -->
+        <div id="editor-tab-teams" class="space-y-3">
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-xs text-amber-800">
+            <i class="fa-solid fa-lightbulb mr-1 text-amber-500"></i>
+            Bạn có thể đổi tên cho cả <strong>8 đội thi</strong> và điều chỉnh điểm số trực tiếp tại đây.
+          </div>
+          <div id="teams-editor-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Team input cards injected by JS -->
+          </div>
+        </div>
+
+        <!-- TAB 2: QUESTIONS EDITOR -->
+        <div id="editor-tab-questions" class="hidden space-y-4">
+          <div id="questions-editor-list" class="space-y-4">
+            <!-- 8 Question cards injected by JS -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer Actions -->
+      <div class="pt-3 mt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="resetToDefaultData()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-600 font-bold text-xs transition border border-slate-200">
+            <i class="fa-solid fa-rotate-left mr-1"></i> Khôi phục mặc định
+          </button>
+          <button onclick="exportGameJSON()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition border border-slate-200">
+            <i class="fa-solid fa-download mr-1"></i> Xuất file JSON
+          </button>
+          <label class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition border border-slate-200 cursor-pointer">
+            <i class="fa-solid fa-upload mr-1"></i> Nhập JSON
+            <input type="file" accept=".json" onchange="importGameJSON(event)" class="hidden" />
+          </label>
+        </div>
+
+        <div class="flex gap-2 ml-auto">
+          <button onclick="closeEditorModal()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs sm:text-sm transition">
+            Hủy
+          </button>
+          <button onclick="saveEditorChanges()" class="btn-3d bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl flex items-center gap-2">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>Lưu Game</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-notification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl border border-white/20 text-xs sm:text-sm font-bold flex items-center gap-2.5">
+    <i class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+    <span id="toast-message">Đã lưu thành công!</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT GAME ENGINE & AUDIO ==================== -->
+  <script>
+    /*************************************************************************
+     * 1. DEFAULT DATA (8 STATIONS ALONG WOODEN MAP & 8 QUESTIONS ON GA SÓNG THẦN)
+     *************************************************************************/
+    const STORAGE_KEY = 'chuyen_tau_viet_nam_v2';
+    const QUESTION_TIME_LIMIT = 20; // 20 seconds per question
+
+    const DEFAULT_TEAMS = [
+      { id: 1, name: 'Đội 1', score: 0, color: '#ef4444' },
+      { id: 2, name: 'Đội 2', score: 0, color: '#f97316' },
+      { id: 3, name: 'Đội 3', score: 0, color: '#eab308' },
+      { id: 4, name: 'Đội 4', score: 0, color: '#22c55e' },
+      { id: 5, name: 'Đội 5', score: 0, color: '#06b6d4' },
+      { id: 6, name: 'Đội 6', score: 0, color: '#3b82f6' },
+      { id: 7, name: 'Đội 7', score: 0, color: '#8b5cf6' },
+      { id: 8, name: 'Đội 8', score: 0, color: '#ec4899' }
+    ];
+
+    // Coordinates aligned precisely along the wooden S-shaped railway from North to South
+    const STATION_COORDS = [
+      { x: 276, y: 118, labelSide: 'right' }, // Ga 1: Đồng Đăng (Lạng Sơn)
+      { x: 244, y: 162, labelSide: 'right' }, // Ga 2: Hà Nội
+      { x: 216, y: 228, labelSide: 'right' }, // Ga 3: Vinh
+      { x: 296, y: 374, labelSide: 'right' }, // Ga 4: Huế
+      { x: 328, y: 412, labelSide: 'right' }, // Ga 5: Đà Nẵng
+      { x: 364, y: 598, labelSide: 'right' }, // Ga 6: Nha Trang
+      { x: 272, y: 648, labelSide: 'right' }, // Ga 7: Ga Sóng Thần (Bình Dương)
+      { x: 206, y: 754, labelSide: 'right' }  // Ga 8: Cà Mau
+    ];
+
+    const DEFAULT_QUESTIONS = [
+      {
+        id: 1,
+        stationName: 'Ga 1: Đồng Đăng',
+        type: 'mcq',
+        question: 'Câu 1: Ga Sóng Thần nằm tại địa phương nào và đóng vai trò gì trong mạng lưới đường sắt phía Nam?',
+        options: [
+          'A. TP. Thủ Đức (TP.HCM) - Ga hành khách trung tâm',
+          'B. TP. Dĩ An (Bình Dương) - Ga hàng hóa đầu mối lớn nhất khu vực phía Nam',
+          'C. TP. Biên Hòa (Đồng Nai) - Ga trung chuyển hàng nông sản',
+          'D. TP. Thuận An (Bình Dương) - Ga chuyên dụng hàng siêu trường siêu trọng'
+        ],
+        correctIndex: 1 // B
+      },
+      {
+        id: 2,
+        stationName: 'Ga 2: Hà Nội',
+        type: 'mcq',
+        question: 'Câu 2: Hệ thống đường ray khai thác hiện hữu tại Ga Sóng Thần gồm bao nhiêu đường ray và sử dụng khổ đường bao nhiêu?',
+        options: [
+          'A. 15 đường ray - khổ 1.435mm',
+          'B. 17 đường ray - khổ 1.000mm',
+          'C. 17 đường ray - khổ 1.435mm',
+          'D. 20 đường ray - khổ 1.000mm'
+        ],
+        correctIndex: 1 // B
+      },
+      {
+        id: 3,
+        stationName: 'Ga 3: Vinh',
+        type: 'mcq',
+        question: 'Câu 3: Công suất xếp dỡ hiện hữu và mục tiêu nâng cấp năng lực thông qua của Ga Sóng Thần giai đoạn 2025 - 2030 lần lượt là bao nhiêu?',
+        options: [
+          'A. Hiện hữu 1.000 tấn/ngày đêm - Mục tiêu 2,5 triệu tấn/năm',
+          'B. Hiện hữu 2.000 tấn/ngày đêm - Mục tiêu 3,5 triệu tấn/năm',
+          'C. Hiện hữu 3.000 tấn/ngày đêm - Mục tiêu 4,5 triệu tấn/năm',
+          'D. Hiện hữu 2.500 tấn/ngày đêm - Mục tiêu 5,0 triệu tấn/năm'
+        ],
+        correctIndex: 1 // B
+      },
+      {
+        id: 4,
+        stationName: 'Ga 4: Huế',
+        type: 'mcq',
+        question: 'Câu 4: Hai bãi hàng trọng điểm tại Ga Sóng Thần phục vụ bốc xếp container khô, container lạnh (reefer) và hàng siêu trường siêu trọng có tên gọi là gì?',
+        options: [
+          'A. Bãi ST1 và ST2',
+          'B. Bãi DT1 và DT2',
+          'C. Bãi AB1 và AB2',
+          'D. Bãi VS1 và VS2'
+        ],
+        correctIndex: 2 // C
+      },
+      {
+        id: 5,
+        stationName: 'Ga 5: Đà Nẵng',
+        type: 'mcq',
+        question: 'Câu 5: Thông số nào sau đây KHÔNG ĐÚNG khi nói về hệ thống kho bãi logistics ngay trong và xung quanh Ga Sóng Thần?',
+        options: [
+          'A. Có 5 nhà kho chuyên dụng',
+          'B. Kho hàng lẻ (LCL) An Bình rộng 2.500 m²',
+          'C. Khu vực kho ngoại quan rộng 8.500 m²',
+          'D. Kho lạnh trung tâm rộng 10.000 m²'
+        ],
+        correctIndex: 3 // D
+      },
+      {
+        id: 6,
+        stationName: 'Ga 6: Nha Trang',
+        type: 'tf',
+        question: 'Câu 6: Nhờ nằm liền kề các khu công nghiệp lớn như Sóng Thần 1, Sóng Thần 2, VSIP 1 và KCN Biên Hòa, Ga Sóng Thần giúp doanh nghiệp tối ưu chi phí vận chuyển chặng ngắn (first-mile/last-mile).',
+        options: ['Đúng', 'Sai'],
+        correctIndex: 0 // Đúng
+      },
+      {
+        id: 7,
+        stationName: 'Ga 7: Ga Sóng Thần',
+        type: 'tf',
+        question: 'Câu 7: Việc nâng cấp Ga Sóng Thần nhằm mục tiêu giảm tải trực tiếp cho hai cụm cảng biển lớn ở phía Nam là cảng Cát Lái và cảng Cái Mép - Thị Vải.',
+        options: ['Đúng', 'Sai'],
+        correctIndex: 0 // Đúng
+      },
+      {
+        id: 8,
+        stationName: 'Ga 8: Cà Mau',
+        type: 'tf',
+        question: 'Câu 8: Từ Ga Sóng Thần, hàng hóa có thể kết nối trực tiếp với tuyến đường sắt Bắc-Nam để đi liên vận quốc tế qua các cửa khẩu phía Bắc như Đồng Đăng, Lào Cai sang Trung Quốc và châu Âu.',
+        options: ['Đúng', 'Sai'],
+        correctIndex: 0 // Đúng
+      }
+    ];
+
+    /*************************************************************************
+     * 2. GAME STATE & 20s TIMER
+     *************************************************************************/
+    let gameData = {
+      teams: JSON.parse(JSON.stringify(DEFAULT_TEAMS)),
+      questions: JSON.parse(JSON.stringify(DEFAULT_QUESTIONS))
+    };
+
+    let state = {
+      started: false,
+      currentStationIndex: -1, // -1 = at Origin; 0..7 = Ga 1..8
+      isMoving: false,
+      questionSolved: false,
+      wrongAttempts: new Set(),
+      completedStations: new Set(),
+      activeTeamId: 1,
+      soundEnabled: true,
+      timeLeft: QUESTION_TIME_LIMIT,
+      timerInterval: null,
+      awaitingTeamSwitch: false
+    };
+
+    /*************************************************************************
+     * 3. WEB AUDIO API SYNTHESIZER (TRAIN HORN, TICKING, WRONG & TIME UP)
+     *************************************************************************/
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTrainHorn() {
+      if (!state.soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        const now = ctx.currentTime;
+
+        const playHornBlast = (startTime, duration) => {
+          const freqs = [293.66, 369.99, 440.00, 587.33];
+          freqs.forEach((f, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            const filter = ctx.createBiquadFilter();
+
+            osc.type = idx % 2 === 0 ? 'sawtooth' : 'triangle';
+            osc.frequency.setValueAtTime(f * 0.96, startTime);
+            osc.frequency.exponentialRampToValueAtTime(f, startTime + 0.08);
+            osc.frequency.setValueAtTime(f, startTime + duration - 0.12);
+            osc.frequency.exponentialRampToValueAtTime(f * 0.94, startTime + duration);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(1400, startTime);
+
+            const vol = idx === 0 ? 0.14 : 0.08;
+            gain.gain.setValueAtTime(0.001, startTime);
+            gain.gain.linearRampToValueAtTime(vol, startTime + 0.06);
+            gain.gain.setValueAtTime(vol, startTime + duration - 0.15);
+            gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+
+            osc.start(startTime);
+            osc.stop(startTime + duration + 0.02);
+          });
+        };
+
+        playHornBlast(now, 0.32);
+        playHornBlast(now + 0.42, 0.85);
+
+        for (let i = 0; i < 6; i++) {
+          const chugTime = now + 0.25 + i * 0.18;
+          const bufferSize = ctx.sampleRate * 0.09;
+          const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const output = noiseBuffer.getChannelData(0);
+          for (let j = 0; j < bufferSize; j++) {
+            output[j] = Math.random() * 2 - 1;
+          }
+          const whiteNoise = ctx.createBufferSource();
+          whiteNoise.buffer = noiseBuffer;
+
+          const bandpass = ctx.createBiquadFilter();
+          bandpass.type = 'bandpass';
+          bandpass.frequency.value = i % 2 === 0 ? 900 : 1200;
+
+          const chugGain = ctx.createGain();
+          chugGain.gain.setValueAtTime(0.08, chugTime);
+          chugGain.gain.exponentialRampToValueAtTime(0.001, chugTime + 0.085);
+
+          whiteNoise.connect(bandpass);
+          bandpass.connect(chugGain);
+          chugGain.connect(ctx.destination);
+
+          whiteNoise.start(chugTime);
+        }
+      } catch (e) {}
+    }
+
+    function playSorrySound() {
+      if (!state.soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        const now = ctx.currentTime;
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.exponentialRampToValueAtTime(145, now + 0.32);
+
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + 0.36);
+      } catch (e) {}
+    }
+
+    function playTickSound(isUrgent = false) {
+      if (!state.soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(isUrgent ? 980 : 660, now);
+        gain.gain.setValueAtTime(isUrgent ? 0.11 : 0.05, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.07);
+      } catch (e) {}
+    }
+
+    function playMovingChug() {
+      if (!state.soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        const now = ctx.currentTime;
+        for (let i = 0; i < 8; i++) {
+          const t = now + i * 0.15;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(i % 2 === 0 ? 110 : 85, t);
+          osc.frequency.exponentialRampToValueAtTime(45, t + 0.07);
+
+          gain.gain.setValueAtTime(0.12, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.09);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      const icon = document.getElementById('sound-icon');
+      if (state.soundEnabled) {
+        icon.className = 'fa-solid fa-volume-high text-emerald-400';
+        showToast('Đã bật âm thanh');
+      } else {
+        icon.className = 'fa-solid fa-volume-xmark text-slate-400';
+        showToast('Đã tắt âm thanh');
+      }
+    }
+
+    /*************************************************************************
+     * 4. 20-SECOND COUNTDOWN TIMER MANAGEMENT
+     *************************************************************************/
+    function stopQuestionTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function startQuestionTimer() {
+      stopQuestionTimer();
+      state.timeLeft = QUESTION_TIME_LIMIT;
+      updateTimerUI();
+
+      state.timerInterval = setInterval(() => {
+        if (state.questionSolved || state.isMoving) {
+          stopQuestionTimer();
+          return;
+        }
+
+        state.timeLeft -= 1;
+        updateTimerUI();
+
+        if (state.timeLeft <= 5 && state.timeLeft > 0) {
+          playTickSound(true);
+        }
+
+        if (state.timeLeft <= 0) {
+          stopQuestionTimer();
+          handleTimeOut();
+        }
+      }, 1000);
+    }
+
+    function resetQuestionTimer() {
+      if (state.questionSolved) return;
+      startQuestionTimer();
+      showToast('Đã đặt lại đồng hồ 20 giây!');
+    }
+
+    function updateTimerUI() {
+      const badge = document.getElementById('timer-badge');
+      const secText = document.getElementById('timer-seconds');
+      const bar = document.getElementById('timer-progress-bar');
+
+      secText.textContent = `${Math.max(0, state.timeLeft)}s`;
+      const pct = Math.max(0, (state.timeLeft / QUESTION_TIME_LIMIT) * 100);
+      bar.style.width = `${pct}%`;
+
+      if (state.timeLeft <= 5) {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600 text-white border border-red-300 font-display font-extrabold text-xs sm:text-sm shadow-md timer-urgent';
+        badge.querySelector('i').className = 'fa-solid fa-stopwatch text-amber-300';
+      } else if (state.timeLeft <= 10) {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-slate-950 border border-amber-500 font-display font-extrabold text-xs sm:text-sm shadow-sm';
+        badge.querySelector('i').className = 'fa-solid fa-stopwatch text-red-700';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 font-display font-extrabold text-xs sm:text-sm shadow-sm';
+        badge.querySelector('i').className = 'fa-solid fa-stopwatch text-emerald-700';
+      }
+    }
+
+    function handleTimeOut() {
+      playSorrySound();
+      state.awaitingTeamSwitch = true;
+
+      const activeTeam = gameData.teams.find(t => t.id === state.activeTeamId);
+      const feedbackBox = document.getElementById('feedback-box');
+      const feedbackIcon = document.getElementById('feedback-icon');
+      const feedbackText = document.getElementById('feedback-text');
+
+      feedbackBox.className = 'rounded-2xl p-3 mb-3 text-xs sm:text-sm font-bold flex items-center gap-2.5 bg-rose-100 text-rose-900 border-2 border-rose-400 animate-pop';
+      feedbackIcon.className = 'fa-solid fa-hourglass-end text-rose-600 text-xl shrink-0';
+      feedbackText.innerHTML = `Hết 20 giây cho <strong>${escapeHtml(activeTeam ? activeTeam.name : 'Đội')}</strong>! Mời bấm chọn đội khác trên thanh điểm để giành quyền trả lời.`;
+
+      highlightTeamSwitchPrompt(true);
+    }
+
+    function highlightTeamSwitchPrompt(isPrompting) {
+      const hint = document.getElementById('steal-turn-hint');
+      const box = document.getElementById('active-team-box');
+      if (isPrompting) {
+        hint.className = 'text-[11px] font-extrabold text-white bg-red-600 px-2.5 py-0.5 rounded-full animate-pulse';
+        hint.textContent = '👆 Bấm chọn đội giành quyền!';
+        box.classList.add('ring-4', 'ring-red-400');
+      } else {
+        hint.className = 'text-[11px] font-semibold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full border border-amber-300';
+        hint.textContent = 'Chọn đội trên thanh trên để đổi';
+        box.classList.remove('ring-4', 'ring-red-400');
+      }
+    }
+
+    /*************************************************************************
+     * 5. STORAGE & PERSISTENCE
+     *************************************************************************/
+    function loadSavedData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.teams && Array.isArray(parsed.teams) && parsed.teams.length === 8) {
+            gameData.teams = parsed.teams;
+          }
+          if (parsed.questions && Array.isArray(parsed.questions) && parsed.questions.length === 8) {
+            gameData.questions = parsed.questions;
+          }
+        }
+      } catch (err) {
+        console.error('Lỗi đọc dữ liệu đã lưu:', err);
+      }
+    }
+
+    function persistData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(gameData));
+      } catch (err) {
+        console.error('Lỗi lưu dữ liệu:', err);
+      }
+    }
+
+    /*************************************************************************
+     * 6. RENDERING MAP STATIONS, TEAMS BAR & ROADMAP
+     *************************************************************************/
+    function renderMapStations() {
+      const layer = document.getElementById('stations-layer');
+      layer.innerHTML = '';
+
+      gameData.questions.forEach((q, idx) => {
+        const coord = STATION_COORDS[idx];
+        const isCurrent = state.currentStationIndex === idx;
+        const isCompleted = state.completedStations.has(idx);
+
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('transform', `translate(${coord.x}, ${coord.y})`);
+        g.style.cursor = 'pointer';
+        g.onclick = () => {
+          if (state.started && !state.isMoving) {
+            moveTrainToStation(idx);
+          }
+        };
+
+        if (isCurrent) {
+          const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          halo.setAttribute('r', '18');
+          halo.setAttribute('fill', '#dc2626');
+          halo.setAttribute('opacity', '0.38');
+          halo.setAttribute('class', 'station-active');
+          g.appendChild(halo);
+        }
+
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('r', isCurrent ? '12' : '9.5');
+        circle.setAttribute('fill', isCompleted ? '#059669' : (isCurrent ? '#dc2626' : '#FFFBEB'));
+        circle.setAttribute('stroke', isCurrent ? '#facc15' : '#3B2314');
+        circle.setAttribute('stroke-width', '2.5');
+        g.appendChild(circle);
+
+        const numText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        numText.setAttribute('y', '3.8');
+        numText.setAttribute('text-anchor', 'middle');
+        numText.setAttribute('font-size', '10.5');
+        numText.setAttribute('font-weight', '800');
+        numText.setAttribute('fill', isCompleted || isCurrent ? '#ffffff' : '#3B2314');
+        numText.textContent = isCompleted ? '✓' : (idx + 1);
+        g.appendChild(numText);
+
+        // Wooden Plaque Label on Map
+        const labelText = q.stationName || `Ga ${idx + 1}`;
+        const pillWidth = Math.max(92, labelText.length * 6.3 + 16);
+        const pillX = 14;
+
+        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        rect.setAttribute('x', pillX);
+        rect.setAttribute('y', '-11');
+        rect.setAttribute('width', pillWidth);
+        rect.setAttribute('height', '22');
+        rect.setAttribute('rx', '6');
+        rect.setAttribute('fill', isCurrent ? '#dc2626' : (isCompleted ? '#065f46' : '#3B2314'));
+        rect.setAttribute('fill-opacity', '0.92');
+        rect.setAttribute('stroke', isCurrent ? '#fde047' : '#D6C7B2');
+        rect.setAttribute('stroke-width', isCurrent ? '1.8' : '1');
+        g.appendChild(rect);
+
+        const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        text.setAttribute('x', pillX + pillWidth / 2);
+        text.setAttribute('y', '3.5');
+        text.setAttribute('text-anchor', 'middle');
+        text.setAttribute('font-size', '10.2');
+        text.setAttribute('font-weight', '700');
+        text.setAttribute('fill', '#FFFBEB');
+        text.textContent = labelText;
+        g.appendChild(text);
+
+        layer.appendChild(g);
+      });
+    }
+
+    function renderTeamBar() {
+      const bar = document.getElementById('team-bar');
+      bar.innerHTML = '';
+
+      gameData.teams.forEach(team => {
+        const isActive = team.id === state.activeTeamId;
+        const btn = document.createElement('button');
+        btn.onclick = () => selectActiveTeam(team.id);
+        btn.className = `shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 transition cursor-pointer border ${
+          isActive
+            ? 'bg-amber-400 text-slate-950 border-amber-200 shadow-md scale-[1.03]'
+            : 'bg-white/10 hover:bg-white/20 text-white border-white/15'
+        }`;
+
+        btn.innerHTML = `
+          <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${team.color}"></span>
+          <span class="truncate max-w-[90px] sm:max-w-[115px]">${escapeHtml(team.name)}</span>
+          <span class="px-1.5 py-0.5 rounded-md text-[11px] font-extrabold ${
+            isActive ? 'bg-slate-900 text-amber-300' : 'bg-black/30 text-emerald-300'
+          }">${team.score}đ</span>
+        `;
+        bar.appendChild(btn);
+      });
+
+      updateActiveTeamCard();
+    }
+
+    function updateActiveTeamCard() {
+      const team = gameData.teams.find(t => t.id === state.activeTeamId) || gameData.teams[0];
+      const avatar = document.getElementById('active-team-avatar');
+      avatar.textContent = team.id;
+      avatar.style.backgroundColor = team.color;
+      document.getElementById('active-team-name').textContent = team.name;
+      document.getElementById('active-team-score').textContent = team.score;
+    }
+
+    function selectActiveTeam(teamId) {
+      const prevTeamId = state.activeTeamId;
+      state.activeTeamId = teamId;
+      renderTeamBar();
+
+      // If switching teams to steal the turn on an active unsolved question, restart 20s timer!
+      if (prevTeamId !== teamId && state.started && !state.isMoving && !state.questionSolved && state.currentStationIndex >= 0) {
+        state.awaitingTeamSwitch = false;
+        highlightTeamSwitchPrompt(false);
+        startQuestionTimer();
+
+        const newTeam = gameData.teams.find(t => t.id === teamId);
+        const feedbackBox = document.getElementById('feedback-box');
+        const feedbackIcon = document.getElementById('feedback-icon');
+        const feedbackText = document.getElementById('feedback-text');
+
+        feedbackBox.className = 'rounded-2xl p-3 mb-3 text-xs sm:text-sm font-bold flex items-center gap-2.5 bg-sky-100 text-sky-900 border-2 border-sky-400 animate-pop';
+        feedbackIcon.className = 'fa-solid fa-hand-sparkles text-sky-600 text-xl shrink-0';
+        feedbackText.innerHTML = `<strong>${escapeHtml(newTeam ? newTeam.name : 'Đội mới')}</strong> đã giành quyền trả lời! Đồng hồ <strong>20s</strong> bắt đầu đếm ngược.`;
+      }
+    }
+
+    function adjustActiveTeamScore(delta) {
+      const team = gameData.teams.find(t => t.id === state.activeTeamId);
+      if (!team) return;
+      team.score += delta;
+      persistData();
+      renderTeamBar();
+    }
+
+    function renderMiniRoadmap() {
+      const container = document.getElementById('mini-roadmap');
+      container.innerHTML = '';
+      for (let i = 0; i < 8; i++) {
+        const isDone = state.completedStations.has(i);
+        const isCurrent = state.currentStationIndex === i;
+        const pill = document.createElement('button');
+        pill.onclick = () => {
+          if (state.started && !state.isMoving) moveTrainToStation(i);
+        };
+        pill.className = `py-1.5 rounded-lg text-xs font-extrabold text-center transition ${
+          isCurrent
+            ? 'bg-amber-400 text-slate-950 ring-2 ring-white'
+            : isDone
+              ? 'bg-emerald-500 text-white'
+              : 'bg-white/15 text-amber-100 hover:bg-white/25'
+        }`;
+        pill.textContent = isDone ? '✓' : `G${i + 1}`;
+        container.appendChild(pill);
+      }
+
+      const progressText = document.getElementById('station-progress-text');
+      if (state.currentStationIndex < 0) {
+        progressText.textContent = 'Xuất phát (0/8)';
+      } else {
+        progressText.textContent = `Ga ${state.currentStationIndex + 1}/8 (${state.completedStations.size} hoàn thành)`;
+      }
+    }
+
+    /*************************************************************************
+     * 7. TRAIN MOVEMENT ANIMATION & GAMEPLAY FLOW
+     *************************************************************************/
+    function startGame() {
+      getAudioContext();
+      state.started = true;
+      document.getElementById('start-overlay').classList.add('hidden');
+      playTrainHorn();
+      moveTrainToStation(0);
+    }
+
+    function moveTrainToStation(targetIndex) {
+      if (targetIndex < 0 || targetIndex >= 8) return;
+      stopQuestionTimer();
+      state.isMoving = true;
+      state.questionSolved = state.completedStations.has(targetIndex);
+      state.wrongAttempts.clear();
+      state.awaitingTeamSwitch = false;
+      highlightTeamSwitchPrompt(false);
+
+      const targetQ = gameData.questions[targetIndex];
+      document.getElementById('map-status-badge').textContent = `Đoàn tàu đang tiến vào ${targetQ.stationName}...`;
+      document.getElementById('btn-trigger-move').classList.add('hidden');
+
+      document.getElementById('panel-question').classList.add('hidden');
+      document.getElementById('panel-standby').classList.remove('hidden');
+      document.getElementById('standby-title').textContent = `Đang di chuyển đến ${targetQ.stationName}...`;
+      document.getElementById('standby-desc').textContent = 'Xình xịch... xình xịch... Chuẩn bị đón nhận thử thách 20 giây!';
+
+      playMovingChug();
+
+      const trainEl = document.getElementById('train-sprite');
+      const currentTransform = trainEl.getAttribute('transform');
+      const match = /translate\(([-\d.]+),\s*([-\d.]+)\)/.exec(currentTransform);
+      const startX = match ? parseFloat(match[1]) : 276;
+      const startY = match ? parseFloat(match[2]) : 118;
+
+      const endX = STATION_COORDS[targetIndex].x;
+      const endY = STATION_COORDS[targetIndex].y;
+
+      const duration = 1100;
+      const startTime = performance.now();
+
+      function animateFrame(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(1, elapsed / duration);
+        const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+        const curX = startX + (endX - startX) * ease;
+        const curY = startY + (endY - startY) * ease;
+
+        trainEl.setAttribute('transform', `translate(${curX.toFixed(1)}, ${curY.toFixed(1)})`);
+
+        if (t < 1) {
+          requestAnimationFrame(animateFrame);
+        } else {
+          state.isMoving = false;
+          state.currentStationIndex = targetIndex;
+          updateTrackProgress(targetIndex);
+          renderMapStations();
+          renderMiniRoadmap();
+          arriveAtStation(targetIndex);
+        }
+      }
+
+      requestAnimationFrame(animateFrame);
+    }
+
+    function updateTrackProgress(stationIdx) {
+      const progressPath = document.getElementById('railway-progress');
+      const totalLen = progressPath.getTotalLength ? progressPath.getTotalLength() : 780;
+      progressPath.style.strokeDasharray = totalLen;
+      const fraction = stationIdx / 7;
+      progressPath.style.strokeDashoffset = Math.max(0, totalLen * (1 - fraction));
+    }
+
+    function arriveAtStation(idx) {
+      const q = gameData.questions[idx];
+      document.getElementById('map-status-badge').textContent = `Đã dừng tại ${q.stationName}`;
+
+      document.getElementById('panel-standby').classList.add('hidden');
+      const qPanel = document.getElementById('panel-question');
+      qPanel.classList.remove('hidden');
+      qPanel.classList.add('flex');
+
+      document.getElementById('q-station-badge').innerHTML = `
+        <i class="fa-solid fa-location-dot"></i>
+        <span>${escapeHtml(q.stationName.toUpperCase())} (${idx + 1}/8)</span>
+      `;
+
+      document.getElementById('q-type-badge').textContent =
+        q.type === 'tf' ? 'Câu hỏi Đúng / Sai' : 'Trắc nghiệm 4 đáp án';
+
+      document.getElementById('q-text').textContent = q.question;
+
+      const optionsContainer = document.getElementById('q-options-container');
+      optionsContainer.innerHTML = '';
+
+      if (q.type === 'tf') {
+        optionsContainer.className = 'grid grid-cols-2 gap-3 pt-1';
+      } else {
+        optionsContainer.className = 'space-y-2.5';
+      }
+
+      q.options.forEach((optText, optIdx) => {
+        const btn = document.createElement('button');
+        btn.id = `opt-btn-${optIdx}`;
+        btn.onclick = () => handleAnswerSelect(optIdx);
+
+        if (q.type === 'tf') {
+          const isTrueBtn = optIdx === 0;
+          btn.className = `btn-3d py-5 px-4 rounded-2xl font-display text-lg sm:text-xl font-extrabold border-2 flex flex-col items-center justify-center gap-1.5 transition cursor-pointer ${
+            isTrueBtn
+              ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-300'
+              : 'bg-rose-50 hover:bg-rose-100 text-rose-800 border-rose-300'
+          }`;
+          btn.innerHTML = `
+            <i class="fa-solid ${isTrueBtn ? 'fa-circle-check text-emerald-600' : 'fa-circle-xmark text-rose-600'} text-2xl"></i>
+            <span>${escapeHtml(optText)}</span>
+          `;
+        } else {
+          btn.className = `w-full text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:bg-amber-50 hover:border-amber-400 font-semibold text-xs sm:text-sm text-slate-800 transition flex items-center gap-3 cursor-pointer shadow-sm`;
+          btn.innerHTML = `
+            <span class="w-7 h-7 rounded-xl bg-slate-100 text-slate-700 font-extrabold text-xs flex items-center justify-center shrink-0 border border-slate-200">
+              ${['A', 'B', 'C', 'D'][optIdx] || optIdx + 1}
+            </span>
+            <span class="leading-snug">${escapeHtml(optText.replace(/^[A-D]\.\s*/, ''))}</span>
+          `;
+        }
+
+        optionsContainer.appendChild(btn);
+      });
+
+      const feedbackBox = document.getElementById('feedback-box');
+      const nextBtn = document.getElementById('btn-next-station');
+      const nextLabel = document.getElementById('btn-next-label');
+
+      if (state.completedStations.has(idx)) {
+        stopQuestionTimer();
+        document.getElementById('timer-seconds').textContent = 'Xong';
+        document.getElementById('timer-progress-bar').style.width = '100%';
+        highlightCorrectOption(q.correctIndex);
+        feedbackBox.className = 'rounded-2xl p-3 mb-3 text-xs sm:text-sm font-bold flex items-center gap-2.5 bg-emerald-100 text-emerald-800 border border-emerald-300';
+        document.getElementById('feedback-icon').className = 'fa-solid fa-circle-check text-emerald-600 text-lg shrink-0';
+        document.getElementById('feedback-text').textContent = 'Chặng này đã hoàn thành! Bạn có thể bấm Next để đi tiếp.';
+        enableNextButton(idx);
+      } else {
+        feedbackBox.classList.add('hidden');
+        nextBtn.disabled = true;
+        nextBtn.className = 'w-full py-3.5 px-5 rounded-2xl font-display text-base sm:text-lg font-bold text-slate-500 flex items-center justify-center gap-2 transition cursor-not-allowed bg-slate-200';
+        nextLabel.textContent = 'Chọn đáp án đúng để đi tiếp';
+        startQuestionTimer();
+      }
+    }
+
+    function handleAnswerSelect(selectedIdx) {
+      if (state.isMoving) return;
+      const idx = state.currentStationIndex;
+      const q = gameData.questions[idx];
+      if (state.questionSolved) return;
+
+      const btn = document.getElementById(`opt-btn-${selectedIdx}`);
+      const feedbackBox = document.getElementById('feedback-box');
+      const feedbackIcon = document.getElementById('feedback-icon');
+      const feedbackText = document.getElementById('feedback-text');
+      const activeTeam = gameData.teams.find(t => t.id === state.activeTeamId);
+
+      if (selectedIdx === q.correctIndex) {
+        // CORRECT ANSWER!
+        stopQuestionTimer();
+        state.questionSolved = true;
+        state.completedStations.add(idx);
+        state.awaitingTeamSwitch = false;
+        highlightTeamSwitchPrompt(false);
+
+        playTrainHorn();
+
+        if (activeTeam) {
+          activeTeam.score += 1;
+          persistData();
+          renderTeamBar();
+        }
+
+        highlightCorrectOption(selectedIdx);
+        renderMapStations();
+        renderMiniRoadmap();
+
+        feedbackBox.className = 'rounded-2xl p-3 mb-3 text-xs sm:text-sm font-bold flex items-center gap-2.5 bg-emerald-100 text-emerald-900 border-2 border-emerald-400 animate-pop';
+        feedbackIcon.className = 'fa-solid fa-train text-emerald-600 text-xl shrink-0';
+        feedbackText.innerHTML = `Chính xác! Tiếng còi tàu vang lên! <strong>+1 điểm</strong> cho <strong>${escapeHtml(activeTeam ? activeTeam.name : 'Đội')}</strong>.`;
+
+        enableNextButton(idx);
+      } else {
+        // WRONG ANSWER -> Deduct 1 point & let another team steal the turn!
+        stopQuestionTimer();
+        state.wrongAttempts.add(selectedIdx);
+        state.awaitingTeamSwitch = true;
+        playSorrySound();
+
+        // Deduct 1 point from current team
+        if (activeTeam) {
+          activeTeam.score -= 1;
+          persistData();
+          renderTeamBar();
+        }
+
+        btn.disabled = true;
+        btn.classList.remove('hover:bg-amber-50', 'hover:border-amber-400', 'bg-white', 'bg-emerald-50', 'bg-rose-50');
+        btn.classList.add('bg-red-100', 'border-red-400', 'text-red-800', 'opacity-65', 'cursor-not-allowed', 'animate-shake');
+
+        feedbackBox.className = 'rounded-2xl p-3 mb-3 text-xs sm:text-sm font-bold flex items-center gap-2.5 bg-rose-100 text-rose-900 border-2 border-rose-400 animate-pop';
+        feedbackIcon.className = 'fa-solid fa-circle-exclamation text-rose-600 text-xl shrink-0';
+        feedbackText.innerHTML = `Sai rồi! <strong>${escapeHtml(activeTeam ? activeTeam.name : 'Đội')}</strong> bị <strong>-1 điểm</strong>. Mời bấm chọn đội khác trên thanh điểm để giành quyền trả lời!`;
+
+        highlightTeamSwitchPrompt(true);
+      }
+    }
+
+    function highlightCorrectOption(correctIdx) {
+      const q = gameData.questions[state.currentStationIndex];
+      q.options.forEach((_, i) => {
+        const b = document.getElementById(`opt-btn-${i}`);
+        if (!b) return;
+        b.disabled = true;
+        if (i === correctIdx) {
+          b.className = q.type === 'tf'
+            ? 'py-5 px-4 rounded-2xl font-display text-lg sm:text-xl font-extrabold border-2 border-emerald-500 bg-emerald-500 text-white flex flex-col items-center justify-center gap-1.5 shadow-lg scale-[1.02]'
+            : 'w-full text-left p-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-500 text-white font-bold text-xs sm:text-sm flex items-center gap-3 shadow-lg scale-[1.01]';
+        } else {
+          b.classList.add('opacity-45');
+        }
+      });
+    }
+
+    function enableNextButton(idx) {
+      const nextBtn = document.getElementById('btn-next-station');
+      const nextLabel = document.getElementById('btn-next-label');
+      const mapTriggerBtn = document.getElementById('btn-trigger-move');
+      const mapTriggerText = document.getElementById('btn-trigger-move-text');
+
+      nextBtn.disabled = false;
+      nextBtn.className = 'btn-3d btn-next w-full py-3.5 px-5 rounded-2xl font-display text-base sm:text-lg font-extrabold text-white flex items-center justify-center gap-2 cursor-pointer';
+
+      if (idx < 7) {
+        const nextStationName = gameData.questions[idx + 1].stationName;
+        nextLabel.textContent = `Next • Đi tiếp tới ${nextStationName}`;
+        mapTriggerText.textContent = `Next: ${nextStationName}`;
+        mapTriggerBtn.classList.remove('hidden');
+      } else {
+        nextLabel.textContent = 'Về Đích • Xem Bảng Tổng Điểm';
+        mapTriggerText.textContent = 'Xem Bảng Tổng Điểm';
+        mapTriggerBtn.classList.remove('hidden');
+      }
+    }
+
+    function handleNextAction() {
+      if (state.isMoving) return;
+      if (state.currentStationIndex < 7) {
+        moveTrainToStation(state.currentStationIndex + 1);
+      } else {
+        playTrainHorn();
+        launchConfetti();
+        openLeaderboardModal(true);
+      }
+    }
+
+    function resetGameProgress() {
+      stopQuestionTimer();
+      state.currentStationIndex = -1;
+      state.questionSolved = false;
+      state.wrongAttempts.clear();
+      state.completedStations.clear();
+      state.started = false;
+      state.awaitingTeamSwitch = false;
+      highlightTeamSwitchPrompt(false);
+
+      const trainEl = document.getElementById('train-sprite');
+      trainEl.setAttribute('transform', 'translate(276, 118)');
+
+      const progressPath = document.getElementById('railway-progress');
+      const totalLen = progressPath.getTotalLength ? progressPath.getTotalLength() : 780;
+      progressPath.style.strokeDashoffset = totalLen;
+
+      document.getElementById('start-overlay').classList.remove('hidden');
+      document.getElementById('btn-trigger-move').classList.add('hidden');
+      document.getElementById('map-status-badge').textContent = 'Sẵn sàng khởi hành từ Ga Đồng Đăng!';
+
+      document.getElementById('panel-question').classList.add('hidden');
+      document.getElementById('panel-standby').classList.remove('hidden');
+      document.getElementById('standby-title').textContent = 'Chào mừng lên tàu!';
+      document.getElementById('standby-desc').innerHTML = 'Nhấn nút <strong>PLAY</strong> trên bản đồ để đoàn tàu bắt đầu lăn bánh đến <strong>Ga 1</strong>.';
+
+      renderMapStations();
+      renderMiniRoadmap();
+    }
+
+    /*************************************************************************
+     * 8. MODALS: RULES, LEADERBOARD & EDITOR
+     *************************************************************************/
+    function openRulesModal() {
+      document.getElementById('rules-modal').classList.remove('hidden');
+    }
+
+    function closeRulesModal() {
+      document.getElementById('rules-modal').classList.add('hidden');
+    }
+
+    function openLeaderboardModal(isFinal = false) {
+      const modal = document.getElementById('leaderboard-modal');
+      modal.classList.remove('hidden');
+
+      document.getElementById('leaderboard-subtitle').textContent = isFinal
+        ? 'Chúc mừng đoàn tàu đã hoàn thành xuất sắc 8 chặng Bắc - Nam!'
+        : 'Bảng xếp hạng điểm số trực tiếp của 8 đội thi';
+
+      const sorted = [...gameData.teams].sort((a, b) => b.score - a.score || a.id - b.id);
+
+      const podiumOrder = [sorted[1], sorted[0], sorted[2]];
+      const podiumHeights = ['h-24', 'h-32', 'h-20'];
+      const podiumMedals = ['🥈 Hạng 2', '🥇 Vô Địch', '🥉 Hạng 3'];
+      const podiumColors = [
+        'from-slate-200 to-slate-300 border-slate-400',
+        'from-amber-300 to-yellow-500 border-amber-600',
+        'from-orange-200 to-amber-300 border-orange-400'
+      ];
+
+      const podiumContainer = document.getElementById('podium-container');
+      podiumContainer.innerHTML = '';
+
+      podiumOrder.forEach((team, i) => {
+        if (!team) return;
+        const col = document.createElement('div');
+        col.className = 'flex flex-col items-center text-center';
+        col.innerHTML = `
+          <div class="w-10 h-10 rounded-2xl text-white font-display font-bold flex items-center justify-center shadow-md mb-1.5 border-2 border-white"
+               style="background:${team.color}">
+            ${team.id}
+          </div>
+          <div class="font-extrabold text-xs sm:text-sm text-slate-900 truncate max-w-[95px] sm:max-w-[130px]">
+            ${escapeHtml(team.name)}
+          </div>
+          <div class="text-xs font-black text-red-600 mb-1.5">${team.score} điểm</div>
+          <div class="w-full ${podiumHeights[i]} rounded-t-2xl bg-gradient-to-b ${podiumColors[i]} border-t-2 border-x-2 flex items-center justify-center font-display font-extrabold text-xs sm:text-sm text-slate-900 shadow-inner">
+            ${podiumMedals[i]}
+          </div>
+        `;
+        podiumContainer.appendChild(col);
+      });
+
+      const listContainer = document.getElementById('leaderboard-list');
+      listContainer.innerHTML = '';
+
+      sorted.forEach((team, rankIdx) => {
+        const row = document.createElement('div');
+        row.className = `flex items-center justify-between p-3 rounded-2xl border ${
+          rankIdx === 0
+            ? 'bg-amber-50 border-amber-300'
+            : 'bg-slate-50 border-slate-200/80'
+        }`;
+        row.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-xl font-display font-extrabold text-xs flex items-center justify-center ${
+              rankIdx === 0 ? 'bg-amber-400 text-slate-950' :
+              rankIdx === 1 ? 'bg-slate-300 text-slate-800' :
+              rankIdx === 2 ? 'bg-orange-300 text-slate-900' : 'bg-slate-200 text-slate-600'
+            }">
+              #${rankIdx + 1}
+            </span>
+            <span class="w-3.5 h-3.5 rounded-full" style="background:${team.color}"></span>
+            <span class="font-bold text-sm text-slate-800">${escapeHtml(team.name)}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-xl bg-white border border-slate-200 font-display font-extrabold text-sm text-red-600 shadow-sm">
+              ${team.score} điểm
+            </span>
+          </div>
+        `;
+        listContainer.appendChild(row);
+      });
+    }
+
+    function closeLeaderboardModal() {
+      document.getElementById('leaderboard-modal').classList.add('hidden');
+    }
+
+    function resetAllScores() {
+      gameData.teams.forEach(t => t.score = 0);
+      persistData();
+      renderTeamBar();
+      openLeaderboardModal();
+      showToast('Đã đặt lại điểm của 8 đội về 0');
+    }
+
+    let draftData = null;
+
+    function openEditorModal() {
+      draftData = JSON.parse(JSON.stringify(gameData));
+      renderTeamsEditor();
+      renderQuestionsEditor();
+      switchEditorTab('teams');
+      document.getElementById('editor-modal').classList.remove('hidden');
+    }
+
+    function closeEditorModal() {
+      document.getElementById('editor-modal').classList.add('hidden');
+    }
+
+    function switchEditorTab(tab) {
+      const isTeams = tab === 'teams';
+      document.getElementById('editor-tab-teams').classList.toggle('hidden', !isTeams);
+      document.getElementById('editor-tab-questions').classList.toggle('hidden', isTeams);
+
+      document.getElementById('tab-btn-teams').className = isTeams
+        ? 'px-4 py-2 rounded-xl font-bold text-xs sm:text-sm bg-[#3B2314] text-white transition'
+        : 'px-4 py-2 rounded-xl font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+
+      document.getElementById('tab-btn-questions').className = !isTeams
+        ? 'px-4 py-2 rounded-xl font-bold text-xs sm:text-sm bg-[#3B2314] text-white transition'
+        : 'px-4 py-2 rounded-xl font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+    }
+
+    function renderTeamsEditor() {
+      const grid = document.getElementById('teams-editor-grid');
+      grid.innerHTML = '';
+
+      draftData.teams.forEach((team, idx) => {
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-2xl border border-slate-200 bg-slate-50 flex items-center gap-3';
+        card.innerHTML = `
+          <div class="w-9 h-9 rounded-xl text-white font-display font-bold flex items-center justify-center shrink-0"
+               style="background:${team.color}">
+            ${team.id}
+          </div>
+          <div class="flex-1 min-w-0">
+            <label class="block text-[11px] font-bold text-slate-500 mb-0.5">Tên Đội ${team.id}</label>
+            <input type="text" value="${escapeHtml(team.name)}"
+              onchange="draftData.teams[${idx}].name = this.value.trim() || 'Đội ${team.id}'"
+              class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-800 focus:outline-none focus:border-amber-500" />
+          </div>
+          <div class="w-20 shrink-0">
+            <label class="block text-[11px] font-bold text-slate-500 mb-0.5">Điểm</label>
+            <input type="number" value="${team.score}"
+              onchange="draftData.teams[${idx}].score = parseInt(this.value) || 0"
+              class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-sm font-extrabold text-center text-red-600 focus:outline-none focus:border-amber-500" />
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderQuestionsEditor() {
+      const list = document.getElementById('questions-editor-list');
+      list.innerHTML = '';
+
+      draftData.questions.forEach((q, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 space-y-3';
+
+        const optionsHtml = q.options.map((opt, oIdx) => `
+          <div class="flex items-center gap-2">
+            <input type="radio" name="correct-q-${qIdx}" ${q.correctIndex === oIdx ? 'checked' : ''}
+              onchange="draftData.questions[${qIdx}].correctIndex = ${oIdx}"
+              class="w-4 h-4 accent-emerald-600 cursor-pointer" title="Chọn làm đáp án đúng" />
+            <input type="text" value="${escapeHtml(opt)}"
+              onchange="draftData.questions[${qIdx}].options[${oIdx}] = this.value"
+              class="flex-1 px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:border-amber-500" />
+          </div>
+        `).join('');
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+              <span class="px-2.5 py-1 rounded-lg bg-red-600 text-white font-bold text-xs">Chặng ${qIdx + 1}</span>
+              <input type="text" value="${escapeHtml(q.stationName)}"
+                onchange="draftData.questions[${qIdx}].stationName = this.value"
+                class="flex-1 px-3 py-1 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-800"
+                placeholder="Tên nhà ga" />
+            </div>
+
+            <select onchange="changeDraftQuestionType(${qIdx}, this.value)"
+              class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700">
+              <option value="mcq" ${q.type === 'mcq' ? 'selected' : ''}>4 Đáp án (A, B, C, D)</option>
+              <option value="tf" ${q.type === 'tf' ? 'selected' : ''}>Đúng / Sai</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">Nội dung câu hỏi:</label>
+            <textarea rows="2" onchange="draftData.questions[${qIdx}].question = this.value"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-amber-500">${escapeHtml(q.question)}</textarea>
+          </div>
+
+          <div class="space-y-2">
+            <label class="block text-[11px] font-bold text-slate-500">Các lựa chọn (Tích tròn vào đáp án đúng):</label>
+            ${optionsHtml}
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function changeDraftQuestionType(qIdx, newType) {
+      const q = draftData.questions[qIdx];
+      q.type = newType;
+      if (newType === 'tf') {
+        q.options = ['Đúng', 'Sai'];
+        q.correctIndex = 0;
+      } else {
+        q.options = [
+          'A. Đáp án A',
+          'B. Đáp án B',
+          'C. Đáp án C',
+          'D. Đáp án D'
+        ];
+        q.correctIndex = 0;
+      }
+      renderQuestionsEditor();
+    }
+
+    function saveEditorChanges() {
+      gameData = JSON.parse(JSON.stringify(draftData));
+      persistData();
+      renderTeamBar();
+      renderMapStations();
+      if (state.currentStationIndex >= 0 && state.started) {
+        arriveAtStation(state.currentStationIndex);
+      }
+      closeEditorModal();
+      showToast('Đã lưu toàn bộ cài đặt đội thi & câu hỏi!');
+    }
+
+    function resetToDefaultData() {
+      draftData = {
+        teams: JSON.parse(JSON.stringify(DEFAULT_TEAMS)),
+        questions: JSON.parse(JSON.stringify(DEFAULT_QUESTIONS))
+      };
+      renderTeamsEditor();
+      renderQuestionsEditor();
+      showToast('Đã nạp lại dữ liệu mặc định (Bấm Lưu Game để áp dụng)');
+    }
+
+    function exportGameJSON() {
+      const blob = new Blob([JSON.stringify(draftData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'chuyen_tau_viet_nam_data.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất file dữ liệu JSON!');
+    }
+
+    function importGameJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported.teams && imported.questions && imported.questions.length === 8) {
+            draftData = imported;
+            renderTeamsEditor();
+            renderQuestionsEditor();
+            showToast('Đã nhập dữ liệu thành công! Hãy bấm "Lưu Game".');
+          } else {
+            showToast('File JSON không đúng định dạng 8 câu hỏi!');
+          }
+        } catch (err) {
+          showToast('Lỗi đọc file JSON!');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /*************************************************************************
+     * 9. UTILITIES & CONFETTI CELEBRATION
+     *************************************************************************/
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    function launchConfetti() {
+      const colors = ['#ef4444', '#facc15', '#22c55e', '#3b82f6', '#ec4899', '#f97316'];
+      for (let i = 0; i < 65; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '3px';
+        piece.style.animationDuration = (2.2 + Math.random() * 2.2) + 's';
+        piece.style.animationDelay = (Math.random() * 0.6) + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 5000);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSavedData();
+      renderTeamBar();
+      renderMapStations();
+      renderMiniRoadmap();
+    });
+  </script>
+</body>
+</html>
